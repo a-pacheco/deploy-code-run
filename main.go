@@ -145,7 +145,7 @@ func (s *WeatherService) SearchWeatherHandler(response http.ResponseWriter, requ
 
 	apiKey := os.Getenv("WEATHER_API_KEY")
 	if apiKey == "" {
-		panic("API key not found")
+		panic("API Key not found.")
 	}
 
 	weatherAPIUrl := "https://api.weatherapi.com/v1/current.json"

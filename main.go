@@ -5,6 +5,7 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"net/url"
 	"os"
 	"unicode"
 )
@@ -148,7 +149,8 @@ func (s *WeatherService) SearchWeatherHandler(response http.ResponseWriter, requ
 	}
 
 	weatherAPIUrl := "https://api.weatherapi.com/v1/current.json"
-	weatherAPIResponse, error := s.SearchWeather(weatherAPIUrl, apiKey, viaCep.Localidade)
+	location := url.QueryEscape(viaCep.Localidade)
+	weatherAPIResponse, error := s.SearchWeather(weatherAPIUrl, apiKey, location)
 	if error != nil {
 		log.Println("Error - Search Weather:", error)
 		response.WriteHeader(http.StatusInternalServerError)
